@@ -1,0 +1,38 @@
+## 1. konsep
+- **OAuth 2.0 Simplified** (Aaron Parecki): https://aaronparecki.com/oauth-2-simplified/. Ini cara tercepat untuk mengerti OAuth.
+- **OAuth.com Playground**: https://www.oauth.com/playground/. Jalankan flow Authorization Code + PKCE langsung di browser sambil melihat request/response-nya.
+- **oauth.net/2**: https://oauth.net/2/. Peta semua spesifikasi OAuth, berguna untuk orientasi.
+- Buku *OAuth 2 in Action* (Justin Richer & Antonio Sanso). Sudah agak tua, tapi penjelasan konsep dan serangannya masih paling bagus.
+
+## 2. Spesifikasi inti (baca setelah paham konsep)
+- **OIDC Core**: https://openid.net/specs/openid-connect-core-1_0.html. Fokus ke bagian Authorization Code Flow, ID Token, dan validasi token.
+- **OIDC Discovery**: https://openid.net/specs/openid-connect-discovery-1_0.html
+- **PKCE (RFC 7636)**: https://www.rfc-editor.org/rfc/rfc7636
+- **OAuth 2.0 (RFC 6749)**: https://www.rfc-editor.org/rfc/rfc6749. Baca sebagai referensi saja, jangan dilahap dari awal sampai akhir.
+- **Logout**, bagian yang paling sering salah:
+  - RP-Initiated: https://openid.net/specs/openid-connect-rpinitiated-1_0.html
+  - Back-Channel: https://openid.net/specs/openid-connect-backchannel-1_0.html
+- **Token Revocation (RFC 7009)** dan **Introspection (RFC 7662)** di rfc-editor.org
+
+## 3. Keamanan (wajib, ini yang membedakan mainan dan sistem yang layak pakai)
+- **RFC 9700, OAuth 2.0 Security Best Current Practice**: https://www.rfc-editor.org/rfc/rfc9700. Daftar kesalahan yang sudah pernah dieksploitasi, dan checklist audit untuk kode kamu.
+- **RFC 8725, JWT Best Current Practices**: https://www.rfc-editor.org/rfc/rfc8725. Dari sini kamu tahu kenapa `alg: none` dan algorithm confusion jadi bug klasik.
+- **OAuth 2.1 draft**: https://datatracker.ietf.org/doc/draft-ietf-oauth-v2-1/. Statusnya mungkin sudah berubah, cek sendiri. Isinya konsolidasi praktik terbaik (PKCE wajib, implicit dihapus).
+- **OWASP Cheat Sheet Series**: https://cheatsheetseries.owasp.org/. Baca Authentication, Password Storage, Session Management, dan CSRF Prevention.
+- **OWASP ASVS** (bab V2 Authentication dan V3 Session Management): https://owasp.org/www-project-application-security-verification-standard/. Pakai sebagai checklist verifikasi.
+- **NIST SP 800-63B**: https://pages.nist.gov/800-63-4/sp800-63b.html. Aturan modern soal password dan MFA, dan banyak yang kamu kira benar ternyata sudah usang (misalnya paksa ganti password berkala).
+
+## 4. Belajar dari sisi penyerang
+- **PortSwigger Web Security Academy, bagian OAuth**: https://portswigger.net/web-security/oauth. Lab gratis, kamu mengeksploitasi implementasi OAuth yang salah. Setelah ini kamu akan paham kenapa exact-match redirect URI itu bukan paranoia.
+- Lakukan juga untuk lab JWT di situs yang sama.
+
+## 5. Referensi implementasi (baca kode orang yang benar)
+- **node-oidc-provider** (Filip Skokan): https://github.com/panva/node-oidc-provider. Dokumentasinya sekaligus kuliah tentang OIDC yang benar.
+- Dokumentasi **Keycloak** dan **Ory Hydra**. Lihat bagaimana mereka memodelkan client, session, dan consent.
+
+## 6. Validasi akhir
+- **OpenID Foundation Conformance Suite**: https://openid.net/certification/. Kamu bisa menjalankannya lokal terhadap IdP buatanmu. Kalau tidak lulus, implementasimu salah, apa pun yang kamu rasa.
+
+## Urutan baca yang saya sarankan
+OAuth 2 Simplified → Playground → OIDC Core (bagian code flow saja) → bikin IdP pakai library → PortSwigger OAuth labs → RFC 9700 → audit kode sendiri → conformance suite.
+

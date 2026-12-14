@@ -1,0 +1,31 @@
+KONSEP SSO 
+
+// OAuth 2.0 dan OpenID Connect (OIDC)
+
+Komponen SSO:
+	Resource Owner (User):
+		- Pemilik Identitas dan Pemilik Data
+		- Membuktikan Dirinya di idP(password, MFA)
+		- Memberikan persetujuan (consent), data apa yang boleh di akses
+	Client application (Relying Party)
+		- terdaftar di Authorization Server, sehingga mempunyai `client_id`, 'redirect_uri' yang di daftarkan, 
+			dan `client_secret` (jika bertipe server)
+		- mengarahkan user ke Authorization Server dengan `state` 
+		- menerima `code` lalu menukarkannya menjadi token
+		- memvalidasi ID Token (penerbit, penerima, kedaluwarsa), lalu membuat session lokal sendiri (cookie).
+		- Menyertakan access token saat memanggil API.
+	Identity Provider (idP):
+		- menyimpan data user dan kredensial
+		- verifikasi login (password,MFA) 
+		- menyimpan session sso, kunci sso disini, jika idP ingat maka auto login di applikasi lain
+		- menyatakan identitas user dalam bentuk ID Token (`sub`, `email`, `name`, dst.)
+	Authorization Server:
+		- menyimpan daftar client yang sah dan scope yang di minta
+		- menyedikan endpoint `/authorize` (menerima permintaan login dan consent) dan `/token`(menukar code menjadi token)
+		- menerbitkan access token dan refresh token, lengkap dengan masa berlaku dan scope
+		- menerbitkan tanda tangan digital pada token, serta mempublikasi kunci public nya agar bisa di verifikasi pihak lain
+	Resource Server:
+		- menerima request dengan token
+		- menmvalidasi token: tanda tangan benar, belum kedaluwarsa, penerbitnya sah, ditujukan ke API ini (`aud`), scope cukup. 
+		- menegakkan aturan akses bisnis
+		- mengembalkan data

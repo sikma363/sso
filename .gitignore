@@ -1,0 +1,21 @@
+# Rust build artifacts
+/target/
+**/target/
+**/*.rs.bk
+
+# Environment files
+.env
+.env.*
+!.env.example
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Editor/IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+*.code-workspace
